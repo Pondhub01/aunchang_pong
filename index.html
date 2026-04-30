@@ -36,7 +36,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ─── SCROLLBAR ─── */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--steel); }
 ::-webkit-scrollbar-thumb { background: var(--steel-4); border-radius: 3px; }
@@ -45,24 +44,24 @@ body {
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   height: 60px;
-  background: rgba(18,20,26,0.92);
+  background: rgba(18,20,26,0.95);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   display: flex; align-items: center;
-  padding: 0 40px;
-  gap: 40px;
+  padding: 0 20px;
+  gap: 16px;
 }
 .nav-logo {
   font-family: var(--font-head);
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 3px;
   color: var(--white);
   margin-right: auto;
 }
 .nav-logo span { color: var(--red); }
-.nav-links { display: flex; gap: 28px; }
+.nav-links { display: flex; gap: 20px; }
 .nav-links a {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--gray);
   text-decoration: none;
   letter-spacing: 0.08em;
@@ -74,34 +73,57 @@ nav {
   background: var(--red);
   color: #fff;
   border: none;
-  padding: 8px 20px;
+  padding: 7px 14px;
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   letter-spacing: 0.05em;
   transition: background 0.2s;
+  white-space: nowrap;
 }
 .nav-cta:hover { background: #c5303c; }
 
-/* ─── PAGE SECTIONS ─── */
+/* hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--white); transition: all 0.2s;
+}
+
+/* mobile nav drawer */
+.nav-drawer {
+  display: none;
+  position: fixed; top: 60px; left: 0; right: 0;
+  background: rgba(18,20,26,0.98);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 20px;
+  flex-direction: column; gap: 12px;
+  z-index: 99;
+}
+.nav-drawer.open { display: flex; }
+.nav-drawer a {
+  font-size: 15px; color: var(--gray);
+  text-decoration: none; font-weight: 500;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.nav-drawer a:last-child { border-bottom: none; }
+
+/* PAGE */
 .page { display: none; }
 .page.active { display: block; }
 
-/* ═══════════════════════════════
-   LANDING PAGE
-═══════════════════════════════ */
-
-/* HERO */
+/* ═══════════ HERO ═══════════ */
 .hero {
   min-height: 100vh;
   display: flex; align-items: center;
   padding: 100px 80px 60px;
-  position: relative;
-  overflow: hidden;
+  position: relative; overflow: hidden;
 }
-
-/* Background grid lines */
 .hero::before {
   content: '';
   position: absolute; inset: 0;
@@ -111,36 +133,24 @@ nav {
   background-size: 60px 60px;
   pointer-events: none;
 }
-
-/* Big red diagonal accent */
 .hero-accent {
-  position: absolute;
-  top: -100px; right: -80px;
+  position: absolute; top: -100px; right: -80px;
   width: 520px; height: 700px;
   background: linear-gradient(145deg, var(--red) 0%, transparent 65%);
-  opacity: 0.12;
-  transform: rotate(12deg);
-  pointer-events: none;
+  opacity: 0.12; transform: rotate(12deg); pointer-events: none;
 }
-
 .hero-content { position: relative; z-index: 1; max-width: 680px; }
 
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
   background: rgba(230,57,70,0.12);
   border: 1px solid rgba(230,57,70,0.3);
-  padding: 5px 14px;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  color: var(--red);
-  font-family: var(--font-mono);
-  margin-bottom: 28px;
+  padding: 5px 14px; font-size: 11px; letter-spacing: 0.15em;
+  color: var(--red); font-family: var(--font-mono); margin-bottom: 28px;
 }
 .hero-badge::before {
-  content: '';
-  width: 6px; height: 6px;
-  background: var(--red);
-  border-radius: 50%;
+  content: ''; width: 6px; height: 6px;
+  background: var(--red); border-radius: 50%;
   animation: pulse 1.8s ease-in-out infinite;
 }
 @keyframes pulse {
@@ -151,692 +161,302 @@ nav {
 .hero h1 {
   font-family: var(--font-head);
   font-size: clamp(48px, 7vw, 80px);
-  line-height: 1;
-  letter-spacing: 4px;
-  margin-bottom: 24px;
+  line-height: 1; letter-spacing: 4px; margin-bottom: 24px;
 }
 .hero h1 em { color: var(--red); font-style: normal; }
-
 .hero-sub {
-  font-size: 16px;
-  color: var(--gray);
-  line-height: 1.7;
-  max-width: 480px;
-  margin-bottom: 40px;
-  font-weight: 300;
+  font-size: 16px; color: var(--gray); line-height: 1.7;
+  max-width: 480px; margin-bottom: 40px; font-weight: 300;
 }
-
-.hero-actions { display: flex; gap: 14px; align-items: center; }
+.hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 
 .btn-primary {
-  background: var(--red);
-  color: #fff;
-  border: none;
-  padding: 14px 32px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  letter-spacing: 0.05em;
-  transition: all 0.2s;
+  background: var(--red); color: #fff; border: none;
+  padding: 14px 32px; font-family: var(--font-body); font-size: 14px;
+  font-weight: 600; cursor: pointer; letter-spacing: 0.05em; transition: all 0.2s;
 }
 .btn-primary:hover { background: #c5303c; transform: translateY(-1px); }
-
 .btn-ghost {
-  background: transparent;
-  color: var(--white);
+  background: transparent; color: var(--white);
   border: 1px solid var(--border-2);
-  padding: 14px 32px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  letter-spacing: 0.05em;
-  transition: all 0.2s;
+  padding: 14px 32px; font-family: var(--font-body); font-size: 14px;
+  font-weight: 500; cursor: pointer; letter-spacing: 0.05em; transition: all 0.2s;
 }
 .btn-ghost:hover { border-color: var(--gray); }
 
-/* HERO STATS */
 .hero-stats {
-  position: absolute;
-  right: 80px; bottom: 80px;
+  position: absolute; right: 80px; bottom: 80px;
   display: flex; gap: 48px;
 }
 .stat-item { text-align: right; }
-.stat-num {
-  font-family: var(--font-head);
-  font-size: 42px;
-  color: var(--white);
-  line-height: 1;
-}
+.stat-num { font-family: var(--font-head); font-size: 42px; color: var(--white); line-height: 1; }
 .stat-num span { color: var(--red); }
-.stat-label {
-  font-size: 11px;
-  color: var(--gray);
-  letter-spacing: 0.15em;
-  margin-top: 4px;
-  font-family: var(--font-mono);
-}
+.stat-label { font-size: 11px; color: var(--gray); letter-spacing: 0.15em; margin-top: 4px; font-family: var(--font-mono); }
 
-/* SERVICES SECTION */
-.section {
-  padding: 100px 80px;
-  border-top: 1px solid var(--border);
-}
+/* ═══════════ SECTION ═══════════ */
+.section { padding: 80px 80px; border-top: 1px solid var(--border); }
+.section-tag { font-family: var(--font-mono); font-size: 11px; color: var(--red); letter-spacing: 0.25em; margin-bottom: 12px; text-transform: uppercase; }
+.section-title { font-family: var(--font-head); font-size: clamp(32px, 5vw, 56px); letter-spacing: 1px; margin-bottom: 48px; line-height: 1; }
 
-.section-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--red);
-  letter-spacing: 0.25em;
-  margin-bottom: 12px;
-  text-transform: uppercase;
-}
-
-.section-title {
-  font-family: var(--font-head);
-  font-size: clamp(36px, 5vw, 56px);
-  letter-spacing: 1px;
-  margin-bottom: 60px;
-  line-height: 1;
-}
-
-/* Services Grid */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-}
-
+/* SERVICES */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
 .service-card {
-  background: var(--steel-2);
-  padding: 36px 32px;
-  transition: background 0.2s;
-  position: relative;
-  overflow: hidden;
+  background: var(--steel-2); padding: 32px 28px;
+  transition: background 0.2s; position: relative; overflow: hidden;
 }
 .service-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0;
-  width: 0; height: 2px;
-  background: var(--red);
-  transition: width 0.3s ease;
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px; background: var(--red); transition: width 0.3s ease;
 }
 .service-card:hover { background: var(--steel-3); }
 .service-card:hover::after { width: 100%; }
-
-.service-icon {
-  font-size: 32px;
-  margin-bottom: 20px;
-  display: block;
-}
-.service-name {
-  font-family: var(--font-head);
-  font-size: 22px;
-  letter-spacing: 1px;
-  margin-bottom: 10px;
-}
-.service-desc {
-  font-size: 13px;
-  color: var(--gray);
-  line-height: 1.7;
-  font-weight: 300;
-}
-.service-price {
-  margin-top: 20px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--orange);
-  letter-spacing: 0.1em;
-}
+.service-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+.service-name { font-family: var(--font-head); font-size: 20px; letter-spacing: 1px; margin-bottom: 8px; }
+.service-desc { font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+.service-price { margin-top: 16px; font-family: var(--font-mono); font-size: 12px; color: var(--orange); letter-spacing: 0.1em; }
 
 /* WHY US */
-.why-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.why-left { }
-.why-left p {
-  font-size: 15px;
-  color: var(--gray);
-  line-height: 1.8;
-  font-weight: 300;
-  margin-bottom: 32px;
-}
-
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.why-left p { font-size: 15px; color: var(--gray); line-height: 1.8; font-weight: 300; margin-bottom: 32px; }
 .why-points { display: flex; flex-direction: column; gap: 16px; }
 .why-point {
   display: flex; align-items: flex-start; gap: 16px;
-  padding: 16px;
-  background: var(--steel-2);
-  border: 1px solid var(--border);
-  transition: border-color 0.2s;
+  padding: 16px; background: var(--steel-2); border: 1px solid var(--border); transition: border-color 0.2s;
 }
 .why-point:hover { border-color: rgba(230,57,70,0.3); }
-.why-point-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--red);
-  padding-top: 2px;
-  min-width: 28px;
-  letter-spacing: 0.1em;
-}
-.why-point-text strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-.why-point-text span {
-  font-size: 12px;
-  color: var(--gray);
-  line-height: 1.6;
-}
-
-/* Big decorative number on right */
-.why-right {
-  display: flex; align-items: center; justify-content: center;
-  position: relative;
-}
-.why-big-num {
-  font-family: var(--font-head);
-  font-size: 260px;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255,255,255,0.06);
-  user-select: none;
-  position: absolute;
-}
-.why-card-center {
-  position: relative; z-index: 1;
-  background: var(--steel-2);
-  border: 1px solid var(--border-2);
-  padding: 40px;
-  text-align: center;
-  width: 280px;
-}
-.why-card-center .big-stat {
-  font-family: var(--font-head);
-  font-size: 72px;
-  color: var(--red);
-  line-height: 1;
-}
-.why-card-center p {
-  font-size: 13px;
-  color: var(--gray);
-  margin-top: 8px;
-  line-height: 1.6;
-}
+.why-point-num { font-family: var(--font-mono); font-size: 11px; color: var(--red); padding-top: 2px; min-width: 28px; letter-spacing: 0.1em; }
+.why-point-text strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.why-point-text span { font-size: 12px; color: var(--gray); line-height: 1.6; }
+.why-right { display: flex; align-items: center; justify-content: center; position: relative; }
+.why-big-num { font-family: var(--font-head); font-size: 260px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); user-select: none; position: absolute; }
+.why-card-center { position: relative; z-index: 1; background: var(--steel-2); border: 1px solid var(--border-2); padding: 40px; text-align: center; width: 260px; }
+.why-card-center .big-stat { font-family: var(--font-head); font-size: 72px; color: var(--red); line-height: 1; }
+.why-card-center p { font-size: 13px; color: var(--gray); margin-top: 8px; line-height: 1.6; }
 
 /* CONTACT */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-}
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+.contact-icon { font-size: 18px; min-width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(230,57,70,0.1); border: 1px solid rgba(230,57,70,0.2); }
+.contact-detail strong { display: block; font-size: 11px; color: var(--gray); letter-spacing: 0.1em; margin-bottom: 4px; font-family: var(--font-mono); }
+.contact-detail span { font-size: 14px; font-weight: 500; }
 
-.contact-info { }
-.contact-item {
-  display: flex; align-items: flex-start; gap: 16px;
-  margin-bottom: 28px;
-}
-.contact-icon {
-  font-size: 20px;
-  min-width: 36px;
-  height: 36px;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(230,57,70,0.1);
-  border: 1px solid rgba(230,57,70,0.2);
-}
-.contact-detail strong {
-  display: block;
-  font-size: 12px;
-  color: var(--gray);
-  letter-spacing: 0.1em;
-  margin-bottom: 4px;
-  font-family: var(--font-mono);
-}
-.contact-detail span {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-/* Map */
-.map-box {
-  border: 1px solid var(--border);
-  overflow: hidden;
-  min-height: 280px;
-  position: relative;
-}
-.map-box iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 280px;
-  border: none;
-  display: block;
-  filter: grayscale(30%) invert(90%) hue-rotate(180deg) brightness(0.85) contrast(1.1);
-}
+.map-box { border: 1px solid var(--border); overflow: hidden; min-height: 280px; position: relative; }
+.map-box iframe { width: 100%; height: 100%; min-height: 280px; border: none; display: block; filter: grayscale(30%) invert(90%) hue-rotate(180deg) brightness(0.85) contrast(1.1); }
 .map-box-label {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  background: rgba(18,20,26,0.82);
-  backdrop-filter: blur(6px);
-  padding: 8px 14px;
-  display: flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--gray);
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(18,20,26,0.82); backdrop-filter: blur(6px);
+  padding: 8px 14px; display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px; color: var(--gray);
   border-top: 1px solid var(--border);
 }
-.map-box-label a {
-  color: var(--red);
-  text-decoration: none;
-  margin-left: auto;
-  font-size: 11px;
-  transition: opacity 0.2s;
-}
-.map-box-label a:hover { opacity: 0.7; }
+.map-box-label a { color: var(--red); text-decoration: none; margin-left: auto; font-size: 11px; transition: opacity 0.2s; }
 
-/* FOOTER */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 80px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.footer-logo {
-  font-family: var(--font-head);
-  font-size: 18px;
-  letter-spacing: 3px;
-}
+footer { border-top: 1px solid var(--border); padding: 28px 80px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-logo { font-family: var(--font-head); font-size: 18px; letter-spacing: 3px; }
 .footer-logo span { color: var(--red); }
-.footer-copy {
-  font-size: 11px;
-  color: var(--gray-2);
-  font-family: var(--font-mono);
-}
+.footer-copy { font-size: 11px; color: var(--gray-2); font-family: var(--font-mono); }
 
-/* ═══════════════════════════════
-   GARAGE MANAGEMENT SYSTEM
-═══════════════════════════════ */
-.system-layout {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  min-height: calc(100vh - 60px);
-  margin-top: 60px;
-}
-
-/* SIDEBAR */
-.sidebar {
-  background: #12141A;
-  border-right: 1px solid var(--border);
-  padding: 24px 0;
-  position: sticky; top: 60px;
-  height: calc(100vh - 60px);
-  overflow-y: auto;
-}
-
-.sidebar-section {
-  padding: 0 16px;
-  margin-bottom: 28px;
-}
-.sidebar-label {
-  font-size: 9px;
-  letter-spacing: 0.3em;
-  color: var(--gray-2);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  padding: 0 8px;
-  margin-bottom: 8px;
-}
-.sidebar-btn {
-  display: flex; align-items: center; gap: 10px;
-  width: 100%;
-  padding: 10px 12px;
-  background: transparent;
-  border: none;
-  color: var(--gray);
-  font-family: var(--font-body);
-  font-size: 13px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.15s;
-  border-radius: var(--radius);
-  font-weight: 400;
-}
+/* ═══════════ SYSTEM ═══════════ */
+.system-layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 60px); margin-top: 60px; }
+.sidebar { background: #12141A; border-right: 1px solid var(--border); padding: 20px 0; position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; }
+.sidebar-section { padding: 0 16px; margin-bottom: 24px; }
+.sidebar-label { font-size: 9px; letter-spacing: 0.3em; color: var(--gray-2); font-family: var(--font-mono); text-transform: uppercase; padding: 0 8px; margin-bottom: 8px; }
+.sidebar-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; background: transparent; border: none; color: var(--gray); font-family: var(--font-body); font-size: 13px; cursor: pointer; text-align: left; transition: all 0.15s; border-radius: var(--radius); font-weight: 400; }
 .sidebar-btn:hover { background: var(--steel-3); color: var(--white); }
 .sidebar-btn.active { background: rgba(230,57,70,0.15); color: var(--red); }
 .sidebar-btn .icon { font-size: 15px; min-width: 20px; }
 
-/* MAIN CONTENT */
-.main-content {
-  background: var(--steel);
-  overflow-y: auto;
+/* mobile bottom nav */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(18,20,26,0.97);
+  border-top: 1px solid var(--border);
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  grid-template-columns: repeat(4, 1fr);
 }
+.mbn-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: none; border: none; cursor: pointer;
+  color: var(--gray); font-family: var(--font-body); font-size: 10px;
+  padding: 4px 0; transition: color 0.15s;
+}
+.mbn-btn .mbn-icon { font-size: 20px; }
+.mbn-btn.active { color: var(--red); }
 
-/* SUBPAGE */
-.subpage { display: none; padding: 36px 40px; }
+.main-content { background: var(--steel); overflow-y: auto; }
+.subpage { display: none; padding: 28px 24px; }
 .subpage.active { display: block; }
 
-/* Page header */
-.page-header {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 32px;
-}
-.page-header h2 {
-  font-family: var(--font-head);
-  font-size: 32px;
-  letter-spacing: 1px;
-}
-.page-header p {
-  font-size: 13px;
-  color: var(--gray);
-  margin-top: 2px;
-}
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+.page-header h2 { font-family: var(--font-head); font-size: 28px; letter-spacing: 1px; }
+.page-header p { font-size: 12px; color: var(--gray); margin-top: 2px; }
 
-/* STATS CARDS ROW */
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 32px;
-}
-.stat-card {
-  background: var(--steel-2);
-  border: 1px solid var(--border);
-  padding: 20px 22px;
-  transition: border-color 0.2s;
-}
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+.stat-card { background: var(--steel-2); border: 1px solid var(--border); padding: 16px 14px; transition: border-color 0.2s; }
 .stat-card:hover { border-color: var(--border-2); }
-.stat-card-label {
-  font-size: 10px;
-  color: var(--gray);
-  letter-spacing: 0.2em;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-.stat-card-num {
-  font-family: var(--font-head);
-  font-size: 36px;
-  line-height: 1;
-  margin-bottom: 6px;
-}
-.stat-card-sub {
-  font-size: 11px;
-  color: var(--gray);
-}
-.c-red { color: var(--red); }
-.c-green { color: #4CAF50; }
-.c-orange { color: var(--orange); }
-.c-blue { color: #60B4FF; }
+.stat-card-label { font-size: 9px; color: var(--gray); letter-spacing: 0.15em; font-family: var(--font-mono); text-transform: uppercase; margin-bottom: 8px; }
+.stat-card-num { font-family: var(--font-head); font-size: 30px; line-height: 1; margin-bottom: 4px; }
+.stat-card-sub { font-size: 11px; color: var(--gray); }
+.c-red { color: var(--red); } .c-green { color: #4CAF50; } .c-orange { color: var(--orange); } .c-blue { color: #60B4FF; }
 
-/* JOB TABLE */
-.table-wrap {
-  background: var(--steel-2);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-.table-toolbar {
-  display: flex; align-items: center; gap: 12px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-.table-toolbar h3 {
-  font-family: var(--font-head);
-  font-size: 18px;
-  letter-spacing: 0.5px;
-  margin-right: auto;
-}
+.table-wrap { background: var(--steel-2); border: 1px solid var(--border); overflow: hidden; }
+.table-toolbar { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.table-toolbar h3 { font-family: var(--font-head); font-size: 16px; letter-spacing: 0.5px; margin-right: auto; }
 
-.inp-sm {
-  background: var(--steel-3);
-  border: 1px solid var(--border);
-  color: var(--white);
-  padding: 8px 12px;
-  font-family: var(--font-body);
-  font-size: 12px;
-  outline: none;
-  transition: border-color 0.2s;
-  min-width: 180px;
-}
+.inp-sm { background: var(--steel-3); border: 1px solid var(--border); color: var(--white); padding: 8px 12px; font-family: var(--font-body); font-size: 12px; outline: none; transition: border-color 0.2s; min-width: 0; flex: 1; }
 .inp-sm::placeholder { color: var(--gray-2); }
 .inp-sm:focus { border-color: var(--red); }
-
 select.inp-sm { cursor: pointer; }
 
-.btn-sm {
-  padding: 8px 16px;
-  font-size: 12px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  cursor: pointer;
-  border: none;
-  transition: all 0.15s;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-}
+.btn-sm { padding: 8px 14px; font-size: 12px; font-family: var(--font-body); font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; letter-spacing: 0.05em; white-space: nowrap; }
 .btn-sm.primary { background: var(--red); color: #fff; }
 .btn-sm.primary:hover { background: #c5303c; }
 .btn-sm.ghost { background: transparent; color: var(--gray); border: 1px solid var(--border); }
 .btn-sm.ghost:hover { color: var(--white); border-color: var(--border-2); }
 
-table.data-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-table.data-table th {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  color: var(--gray-2);
-  text-transform: uppercase;
-  padding: 11px 16px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  background: var(--steel-3);
-}
-table.data-table td {
-  padding: 13px 16px;
-  font-size: 13px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
+/* table scroll wrapper on mobile */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table.data-table { width: 100%; border-collapse: collapse; min-width: 500px; }
+table.data-table th { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; color: var(--gray-2); text-transform: uppercase; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); background: var(--steel-3); }
+table.data-table td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 table.data-table tr:last-child td { border-bottom: none; }
 table.data-table tr:hover td { background: rgba(255,255,255,0.02); }
 
-/* STATUS BADGES */
-.badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 10px;
-  font-size: 10px;
-  font-family: var(--font-mono);
-  letter-spacing: 0.1em;
-  border-radius: 2px;
-  font-weight: 500;
-}
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.08em; border-radius: 2px; font-weight: 500; }
 .badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; }
-.badge-wait    { background: rgba(244,162,97,0.12); color: var(--orange);  border: 1px solid rgba(244,162,97,0.25); }
+.badge-wait    { background: rgba(244,162,97,0.12); color: var(--orange); border: 1px solid rgba(244,162,97,0.25); }
 .badge-wait::before { background: var(--orange); }
 .badge-progress{ background: rgba(96,180,255,0.12); color: #60B4FF; border: 1px solid rgba(96,180,255,0.25); }
 .badge-progress::before { background: #60B4FF; animation: pulse 1.5s infinite; }
-.badge-done    { background: rgba(76,175,80,0.12);  color: #4CAF50; border: 1px solid rgba(76,175,80,0.25); }
+.badge-done    { background: rgba(76,175,80,0.12); color: #4CAF50; border: 1px solid rgba(76,175,80,0.25); }
 .badge-done::before { background: #4CAF50; }
 .badge-cancel  { background: rgba(255,255,255,0.05); color: var(--gray); border: 1px solid var(--border); }
 .badge-cancel::before { background: var(--gray); }
 
-.job-id {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--red);
-  letter-spacing: 0.1em;
-}
-.car-plate {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  background: var(--steel-3);
-  padding: 2px 8px;
-  border: 1px solid var(--border);
-  display: inline-block;
-  letter-spacing: 0.1em;
-}
-
-.action-btn {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--gray);
-  padding: 4px 10px;
-  font-size: 11px;
-  cursor: pointer;
-  font-family: var(--font-body);
-  transition: all 0.15s;
-  margin-right: 4px;
-}
+.job-id { font-family: var(--font-mono); font-size: 11px; color: var(--red); letter-spacing: 0.1em; }
+.car-plate { font-family: var(--font-mono); font-size: 12px; background: var(--steel-3); padding: 2px 8px; border: 1px solid var(--border); display: inline-block; letter-spacing: 0.1em; }
+.action-btn { background: transparent; border: 1px solid var(--border); color: var(--gray); padding: 4px 8px; font-size: 11px; cursor: pointer; font-family: var(--font-body); transition: all 0.15s; margin-right: 4px; }
 .action-btn:hover { border-color: var(--red); color: var(--red); }
 
-/* MODAL */
-.modal-backdrop {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.75);
-  z-index: 200;
-  display: none;
-  align-items: center;
-  justify-content: center;
-}
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
 .modal-backdrop.open { display: flex; }
-.modal {
-  background: var(--steel-2);
-  border: 1px solid var(--border-2);
-  width: 540px;
-  max-height: 88vh;
-  overflow-y: auto;
-}
-.modal-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--border);
-}
-.modal-head h3 {
-  font-family: var(--font-head);
-  font-size: 20px;
-  letter-spacing: 1px;
-}
-.modal-close {
-  background: none; border: none;
-  color: var(--gray); font-size: 20px;
-  cursor: pointer; line-height: 1;
-  transition: color 0.15s;
-}
+.modal { background: var(--steel-2); border: 1px solid var(--border-2); width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; border-radius: 12px 12px 0 0; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--border); }
+.modal-head h3 { font-family: var(--font-head); font-size: 20px; letter-spacing: 1px; }
+.modal-close { background: none; border: none; color: var(--gray); font-size: 20px; cursor: pointer; line-height: 1; transition: color 0.15s; }
 .modal-close:hover { color: var(--red); }
-.modal-body { padding: 24px; }
+.modal-body { padding: 20px; }
 
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
 .form-row.full { grid-template-columns: 1fr; }
-.form-group label {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--gray);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  background: var(--steel-3);
-  border: 1px solid var(--border);
-  color: var(--white);
-  padding: 10px 12px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  outline: none;
-  transition: border-color 0.2s;
-  resize: vertical;
-}
-.form-group input::placeholder,
-.form-group textarea::placeholder { color: var(--gray-2); }
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus { border-color: var(--red); }
+.form-group label { display: block; font-size: 10px; letter-spacing: 0.2em; color: var(--gray); font-family: var(--font-mono); text-transform: uppercase; margin-bottom: 6px; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--steel-3); border: 1px solid var(--border); color: var(--white); padding: 10px 12px; font-family: var(--font-body); font-size: 14px; outline: none; transition: border-color 0.2s; resize: vertical; }
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--gray-2); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red); }
 .form-group select { cursor: pointer; }
 
-.modal-footer {
-  padding: 16px 24px;
-  border-top: 1px solid var(--border);
-  display: flex; gap: 10px; justify-content: flex-end;
-}
+.modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; }
 
-/* DETAIL PANEL */
-.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-.detail-item label {
-  font-size: 10px;
-  color: var(--gray);
-  letter-spacing: 0.2em;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 4px;
-}
-.detail-item span {
-  font-size: 14px;
-  font-weight: 500;
-}
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.detail-item label { font-size: 10px; color: var(--gray); letter-spacing: 0.2em; font-family: var(--font-mono); text-transform: uppercase; display: block; margin-bottom: 4px; }
+.detail-item span { font-size: 14px; font-weight: 500; }
 
-/* TIMELINE */
 .timeline { margin-top: 8px; }
-.tl-item {
-  display: flex; gap: 14px; align-items: flex-start;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-}
+.tl-item { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .tl-item:last-child { border-bottom: none; }
-.tl-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: var(--steel-4);
-  border: 2px solid var(--border-2);
-  margin-top: 4px;
-  flex-shrink: 0;
-}
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--steel-4); border: 2px solid var(--border-2); margin-top: 4px; flex-shrink: 0; }
 .tl-dot.done { background: #4CAF50; border-color: #4CAF50; }
 .tl-dot.active { background: var(--red); border-color: var(--red); animation: pulse 1.5s infinite; }
 .tl-text strong { font-size: 13px; display: block; margin-bottom: 2px; }
 .tl-text span { font-size: 11px; color: var(--gray); font-family: var(--font-mono); }
 
-/* EMPTY STATE */
-.empty-state {
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--gray-2);
-}
-.empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state { text-align: center; padding: 48px 20px; color: var(--gray-2); }
+.empty-state .empty-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.4; }
 .empty-state p { font-size: 13px; letter-spacing: 0.1em; font-family: var(--font-mono); }
 
-/* NOTIFICATION */
-.notif {
-  position: fixed;
-  bottom: 24px; right: 24px;
-  background: var(--steel-3);
-  border: 1px solid var(--border-2);
-  border-left: 3px solid var(--red);
-  padding: 14px 18px;
-  font-size: 13px;
-  z-index: 999;
-  opacity: 0;
-  transform: translateX(20px);
-  transition: all 0.25s ease;
-  pointer-events: none;
-  min-width: 240px;
-}
+.notif { position: fixed; bottom: 80px; right: 16px; background: var(--steel-3); border: 1px solid var(--border-2); border-left: 3px solid var(--red); padding: 12px 16px; font-size: 13px; z-index: 999; opacity: 0; transform: translateX(20px); transition: all 0.25s ease; pointer-events: none; min-width: 220px; max-width: calc(100vw - 32px); }
 .notif.show { opacity: 1; transform: translateX(0); }
 .notif strong { display: block; font-size: 11px; color: var(--red); font-family: var(--font-mono); letter-spacing: 0.1em; margin-bottom: 3px; }
+
+/* ══════════════════════════════════════
+   RESPONSIVE — TABLET (≤900px)
+══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+
+  .hero { padding: 90px 40px 120px; }
+  .hero-stats { right: 40px; bottom: 40px; gap: 28px; }
+  .hero-stats .stat-num { font-size: 32px; }
+
+  .section { padding: 60px 40px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; gap: 32px; }
+  .why-right { display: none; }
+  .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .map-box { min-height: 240px; }
+  .map-box iframe { min-height: 240px; }
+  footer { padding: 24px 40px; }
+
+  .system-layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .mobile-bottom-nav { display: grid; }
+  .subpage { padding: 20px 16px 90px; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — MOBILE (≤600px)
+══════════════════════════════════════ */
+@media (max-width: 600px) {
+  nav { padding: 0 16px; gap: 10px; }
+  .nav-logo { font-size: 18px; }
+  .nav-cta { padding: 6px 12px; font-size: 11px; }
+
+  .hero { padding: 80px 20px 140px; align-items: flex-start; min-height: 100svh; }
+  .hero h1 { font-size: clamp(44px, 14vw, 64px); }
+  .hero-sub { font-size: 14px; }
+  .hero-badge { font-size: 10px; letter-spacing: 0.1em; }
+  .btn-primary, .btn-ghost { padding: 12px 22px; font-size: 13px; }
+
+  .hero-stats {
+    position: static;
+    display: flex; flex-direction: row;
+    justify-content: flex-start;
+    gap: 24px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: left; }
+  .stat-num { font-size: 28px; }
+  .stat-label { font-size: 10px; }
+
+  .section { padding: 48px 20px; }
+  .section-title { margin-bottom: 28px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { padding: 24px 20px; }
+
+  .contact-grid { gap: 24px; }
+  .map-box { min-height: 200px; }
+  .map-box iframe { min-height: 200px; }
+  .map-box-label { font-size: 10px; padding: 6px 10px; flex-wrap: wrap; gap: 4px; }
+  footer { padding: 20px; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+  .subpage { padding: 16px 14px 100px; }
+  .page-header h2 { font-size: 24px; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stat-card { padding: 14px 12px; }
+  .stat-card-num { font-size: 26px; }
+
+  .form-row { grid-template-columns: 1fr; }
+  .modal { border-radius: 16px 16px 0 0; }
+
+  .table-toolbar { gap: 8px; }
+  .table-toolbar h3 { width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -849,120 +469,77 @@ table.data-table tr:hover td { background: rgba(255,255,255,0.02); }
     <a href="#services" onclick="showPage('landing');setTimeout(()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}),100)">บริการ</a>
     <a href="#contact" onclick="showPage('landing');setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),100)">ติดต่อ</a>
   </div>
-  <button class="nav-cta" onclick="showPage('system'); showSubpage('dashboard')">⚙ ระบบจัดการ</button>
+  <button class="nav-cta" onclick="showPage('system');showSubpage('dashboard')">⚙ ระบบจัดการ</button>
+  <button class="nav-hamburger" onclick="toggleDrawer()" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
-<!-- ══════════════════════════════
-     LANDING PAGE
-══════════════════════════════ -->
+<!-- Mobile Nav Drawer -->
+<div class="nav-drawer" id="nav-drawer">
+  <a href="#" onclick="showPage('landing');closeDrawer()">🏠 หน้าหลัก</a>
+  <a href="#services" onclick="showPage('landing');closeDrawer();setTimeout(()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}),100)">🔧 บริการ</a>
+  <a href="#contact" onclick="showPage('landing');closeDrawer();setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),100)">📞 ติดต่อ</a>
+  <a href="#" onclick="showPage('system');showSubpage('dashboard');closeDrawer()">⚙️ ระบบจัดการ</a>
+</div>
+
+<!-- LANDING PAGE -->
 <div id="page-landing" class="page active">
 
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-accent"></div>
     <div class="hero-content">
-      <div class="hero-badge">เชียงใหม่ · เปิดบริการ จันทร์–เสาร์ 08:00–18:00</div>
+      <div class="hero-badge">เชียงใหม่ · จันทร์–เสาร์ 08:00–18:00</div>
       <h1>อู่ช่าง<em>ป้อง</em></h1>
       <p class="hero-sub">บริการซ่อมรถครบวงจร ด้วยทีมช่างมืออาชีพที่มีประสบการณ์กว่า 20 ปี ซ่อมไวตรงจุด ราคายุติธรรม</p>
       <div class="hero-actions">
         <button class="btn-primary" onclick="showPage('system');showSubpage('new-job')">📋 เปิดงานซ่อม</button>
-        <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">ดูบริการทั้งหมด →</button>
+        <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">ดูบริการ →</button>
       </div>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-num">20<span>+</span></div>
-        <div class="stat-label">ปีประสบการณ์</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">2<span>K+</span></div>
-        <div class="stat-label">คันที่ซ่อมแล้ว</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">98<span>%</span></div>
-        <div class="stat-label">ลูกค้าพึงพอใจ</div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">20<span>+</span></div>
+          <div class="stat-label">ปีประสบการณ์</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2<span>K+</span></div>
+          <div class="stat-label">คันที่ซ่อมแล้ว</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">98<span>%</span></div>
+          <div class="stat-label">ลูกค้าพึงพอใจ</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
   <section class="section" id="services">
     <div class="section-tag">// SERVICES</div>
     <div class="section-title">บริการของเรา</div>
     <div class="services-grid">
-      <div class="service-card">
-        <span class="service-icon">🔧</span>
-        <div class="service-name">ซ่อมเครื่องยนต์</div>
-        <div class="service-desc">ตรวจวินิจฉัยและซ่อมแซมเครื่องยนต์ทุกรุ่น ด้วยอุปกรณ์ scan ทันสมัย</div>
-        <div class="service-price">เริ่มต้น ฿500</div>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">🛞</span>
-        <div class="service-name">ช่วงล่าง & ช่วงล้อ</div>
-        <div class="service-desc">ซ่อมโช้ค ปรับตั้งศูนย์ถ่วงล้อ เปลี่ยนยาง ลูกหมาก ปีกนก</div>
-        <div class="service-price">เริ่มต้น ฿300</div>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">🛑</span>
-        <div class="service-name">ระบบเบรค</div>
-        <div class="service-desc">เปลี่ยนผ้าเบรค จานเบรค น้ำมันเบรค และปรับแต่งระบบ ABS</div>
-        <div class="service-price">เริ่มต้น ฿400</div>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">⚡</span>
-        <div class="service-name">ระบบไฟฟ้า</div>
-        <div class="service-desc">ตรวจไฟรั่ว เปลี่ยนแบตเตอรี่ ซ่อมวงจรไฟ ไดชาร์จ สตาร์ทเตอร์</div>
-        <div class="service-price">เริ่มต้น ฿250</div>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">🔩</span>
-        <div class="service-name">บำรุงรักษา</div>
-        <div class="service-desc">เปลี่ยนถ่ายน้ำมันเครื่อง กรองต่างๆ หัวเทียน สายพาน</div>
-        <div class="service-price">เริ่มต้น ฿200</div>
-      </div>
+      <div class="service-card"><span class="service-icon">🔧</span><div class="service-name">ซ่อมเครื่องยนต์</div><div class="service-desc">ตรวจวินิจฉัยและซ่อมแซมเครื่องยนต์ทุกรุ่น ด้วยอุปกรณ์ scan ทันสมัย</div><div class="service-price">เริ่มต้น ฿500</div></div>
+      <div class="service-card"><span class="service-icon">🛞</span><div class="service-name">ช่วงล่าง & ช่วงล้อ</div><div class="service-desc">ซ่อมโช้ค ปรับตั้งศูนย์ถ่วงล้อ เปลี่ยนยาง ลูกหมาก ปีกนก</div><div class="service-price">เริ่มต้น ฿300</div></div>
+      <div class="service-card"><span class="service-icon">🛑</span><div class="service-name">ระบบเบรค</div><div class="service-desc">เปลี่ยนผ้าเบรค จานเบรค น้ำมันเบรค และปรับแต่งระบบ ABS</div><div class="service-price">เริ่มต้น ฿400</div></div>
+      <div class="service-card"><span class="service-icon">⚡</span><div class="service-name">ระบบไฟฟ้า</div><div class="service-desc">ตรวจไฟรั่ว เปลี่ยนแบตเตอรี่ ซ่อมวงจรไฟ ไดชาร์จ สตาร์ทเตอร์</div><div class="service-price">เริ่มต้น ฿250</div></div>
+      <div class="service-card"><span class="service-icon">🔩</span><div class="service-name">บำรุงรักษา</div><div class="service-desc">เปลี่ยนถ่ายน้ำมันเครื่อง กรองต่างๆ หัวเทียน สายพาน</div><div class="service-price">เริ่มต้น ฿200</div></div>
     </div>
   </section>
 
-  <!-- WHY US -->
   <section class="section">
     <div class="section-tag">// WHY US</div>
     <div class="why-grid">
       <div class="why-left">
         <div class="section-title">ทำไมต้องเลือกเรา</div>
-        <p>เราเชื่อว่าการซ่อมรถที่ดีต้องเริ่มจากความซื่อสัตย์ บอกตรงๆ ว่าอะไรเสีย ราคาเท่าไร และใช้เวลาเท่าไร ไม่มีค่าใช้จ่ายซ่อน</p>
+        <p>เราเชื่อว่าการซ่อมรถที่ดีต้องเริ่มจากความซื่อสัตย์ บอกตรงๆ ว่าอะไรเสีย ราคาเท่าไร ไม่มีค่าใช้จ่ายซ่อน</p>
         <div class="why-points">
-          <div class="why-point">
-            <div class="why-point-num">01.</div>
-            <div class="why-point-text">
-              <strong>ช่างมีใบรับรอง</strong>
-              <span>ช่างทุกคนผ่านการอบรมและมีประสบการณ์ตรง ไม่ใช่ช่างฝึกหัด</span>
-            </div>
-          </div>
-          <div class="why-point">
-            <div class="why-point-num">02.</div>
-            <div class="why-point-text">
-              <strong>รับประกันงานซ่อม</strong>
-              <span>รับประกันอะไหล่และค่าแรง 3 เดือน หรือ 5,000 กม.</span>
-            </div>
-          </div>
-          <div class="why-point">
-            <div class="why-point-num">03.</div>
-            <div class="why-point-text">
-              <strong>แจ้งราคาก่อนซ่อม</strong>
-              <span>ประเมินราคาฟรี และแจ้งให้ทราบก่อนลงมือซ่อมทุกครั้ง</span>
-            </div>
-          </div>
-          <div class="why-point">
-            <div class="why-point-num">04.</div>
-            <div class="why-point-text">
-              <strong>ติดตามสถานะได้</strong>
-              <span>ติดตามความคืบหน้าการซ่อมผ่านระบบออนไลน์แบบ real-time</span>
-            </div>
-          </div>
+          <div class="why-point"><div class="why-point-num">01.</div><div class="why-point-text"><strong>ช่างมีใบรับรอง</strong><span>ช่างทุกคนผ่านการอบรมและมีประสบการณ์ตรง</span></div></div>
+          <div class="why-point"><div class="why-point-num">02.</div><div class="why-point-text"><strong>รับประกันงานซ่อม</strong><span>รับประกันอะไหล่และค่าแรง 3 เดือน หรือ 5,000 กม.</span></div></div>
+          <div class="why-point"><div class="why-point-num">03.</div><div class="why-point-text"><strong>แจ้งราคาก่อนซ่อม</strong><span>ประเมินราคาฟรี แจ้งก่อนลงมือซ่อมทุกครั้ง</span></div></div>
+          <div class="why-point"><div class="why-point-num">04.</div><div class="why-point-text"><strong>ติดตามสถานะได้</strong><span>ติดตามความคืบหน้าผ่านระบบออนไลน์แบบ real-time</span></div></div>
         </div>
       </div>
       <div class="why-right">
-        <div class="why-big-num">15</div>
+        <div class="why-big-num">20</div>
         <div class="why-card-center">
           <div class="big-stat">20+</div>
           <p>ปีที่เราให้บริการ<br>ลูกค้าในเชียงใหม่</p>
@@ -971,54 +548,21 @@ table.data-table tr:hover td { background: rgba(255,255,255,0.02); }
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section class="section" id="contact">
     <div class="section-tag">// CONTACT</div>
     <div class="section-title">ติดต่อเรา</div>
     <div class="contact-grid">
       <div class="contact-info">
-        <div class="contact-item">
-          <div class="contact-icon">📞</div>
-          <div class="contact-detail">
-            <strong>โทรศัพท์</strong>
-            <span>064-161-3869</span>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">📍</div>
-          <div class="contact-detail">
-            <strong>ที่ตั้ง</strong>
-            <span>ถ.เชียงใหม่-ฮอด เชียงใหม่ 50160</span>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">🕐</div>
-          <div class="contact-detail">
-            <strong>เวลาทำการ</strong>
-            <span>จันทร์–เสาร์ 08:00–18:00<br>อาทิตย์ หยุด </span>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon">💬</div>
-          <div class="contact-detail">
-            <strong>Line Official</strong>
-            <span>@aunchang_pong</span>
-          </div>
-        </div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-detail"><strong>โทรศัพท์</strong><span>064-161-3869</span></div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-detail"><strong>ที่ตั้ง</strong><span>ถ.เชียงใหม่-ฮอด เชียงใหม่ 50160</span></div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div class="contact-detail"><strong>เวลาทำการ</strong><span>จันทร์–เสาร์ 08:00–18:00<br>อาทิตย์ หยุด</span></div></div>
+        <div class="contact-item"><div class="contact-icon">💬</div><div class="contact-detail"><strong>Line Official</strong><span>@aunchang_pong</span></div></div>
       </div>
-
-      <!-- MAP EMBED -->
       <div class="map-box">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3775.4!2d98.6796719!3d18.3886625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30dbbb041aab5503%3A0x3ea02dd21eeaae5f!2z4Lit4Lic4LiK4LiZ4Lia4Lij4Li14Lib!5e0!3m2!1sth!2sth!4v1700000000000!5m2!1sth!2sth"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3775.4!2d98.6796719!3d18.3886625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30dbbb041aab5503%3A0x3ea02dd21eeaae5f!2z4Lit4Lic4LiK4LiZ4Lia4Lij4Li14Lib!5e0!3m2!1sth!2sth!4v1700000000000!5m2!1sth!2sth" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <div class="map-box-label">
-          <span>📍</span>
-          <span>อู่ช่างป้อง · ถ.เชียงใหม่-ฮอด เชียงใหม่</span>
-          <a href="https://maps.app.goo.gl/nMy4NPtxQDBbSdwc7" target="_blank" rel="noopener">เปิดใน Google Maps ↗</a>
+          <span>📍</span><span>อู่ช่างป้อง · ถ.เชียงใหม่-ฮอด</span>
+          <a href="https://maps.app.goo.gl/nMy4NPtxQDBbSdwc7" target="_blank" rel="noopener">นำทาง ↗</a>
         </div>
       </div>
     </div>
@@ -1030,115 +574,64 @@ table.data-table tr:hover td { background: rgba(255,255,255,0.02); }
   </footer>
 </div>
 
-<!-- ══════════════════════════════
-     SYSTEM PAGE
-══════════════════════════════ -->
+<!-- SYSTEM PAGE -->
 <div id="page-system" class="page">
   <div class="system-layout">
 
-    <!-- SIDEBAR -->
+    <!-- Desktop Sidebar -->
     <div class="sidebar">
       <div class="sidebar-section">
         <div class="sidebar-label">ภาพรวม</div>
-        <button class="sidebar-btn active" id="nav-dashboard" onclick="showSubpage('dashboard')">
-          <span class="icon">📊</span> Dashboard
-        </button>
+        <button class="sidebar-btn active" id="nav-dashboard" onclick="showSubpage('dashboard')"><span class="icon">📊</span> Dashboard</button>
       </div>
       <div class="sidebar-section">
         <div class="sidebar-label">งานซ่อม</div>
-        <button class="sidebar-btn" id="nav-jobs" onclick="showSubpage('jobs')">
-          <span class="icon">🔧</span> รายการงาน
-        </button>
-        <button class="sidebar-btn" id="nav-new-job" onclick="showSubpage('new-job')">
-          <span class="icon">➕</span> เปิดงานใหม่
-        </button>
-        <button class="sidebar-btn" id="nav-track" onclick="showSubpage('track')">
-          <span class="icon">🔍</span> ติดตามสถานะ
-        </button>
+        <button class="sidebar-btn" id="nav-jobs" onclick="showSubpage('jobs')"><span class="icon">🔧</span> รายการงาน</button>
+        <button class="sidebar-btn" id="nav-new-job" onclick="showSubpage('new-job')"><span class="icon">➕</span> เปิดงานใหม่</button>
+        <button class="sidebar-btn" id="nav-track" onclick="showSubpage('track')"><span class="icon">🔍</span> ติดตามสถานะ</button>
       </div>
       <div class="sidebar-section">
         <div class="sidebar-label">อื่นๆ</div>
-        <button class="sidebar-btn" onclick="showPage('landing')">
-          <span class="icon">🌐</span> กลับหน้าหลัก
-        </button>
+        <button class="sidebar-btn" onclick="showPage('landing')"><span class="icon">🌐</span> กลับหน้าหลัก</button>
       </div>
     </div>
 
-    <!-- MAIN -->
     <div class="main-content">
 
       <!-- DASHBOARD -->
       <div id="sub-dashboard" class="subpage active">
         <div class="page-header">
-          <div>
-            <h2>DASHBOARD</h2>
-            <p id="dash-date" style="font-family:var(--font-mono);font-size:12px;color:var(--gray);margin-top:4px;"></p>
-          </div>
+          <div><h2>DASHBOARD</h2><p id="dash-date" style="font-family:var(--font-mono);font-size:11px;color:var(--gray);margin-top:2px;"></p></div>
           <button class="btn-sm primary" onclick="showSubpage('new-job')">+ เปิดงานใหม่</button>
         </div>
-
         <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-card-label">งานทั้งหมดวันนี้</div>
-            <div class="stat-card-num c-blue" id="dash-total">0</div>
-            <div class="stat-card-sub">รายการ</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-label">กำลังซ่อม</div>
-            <div class="stat-card-num c-orange" id="dash-progress">0</div>
-            <div class="stat-card-sub">คัน</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-label">รอรับรถ</div>
-            <div class="stat-card-num c-green" id="dash-done">0</div>
-            <div class="stat-card-sub">คัน</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-label">รายได้วันนี้</div>
-            <div class="stat-card-num c-red" id="dash-income">฿0</div>
-            <div class="stat-card-sub">บาท</div>
-          </div>
+          <div class="stat-card"><div class="stat-card-label">ทั้งหมด</div><div class="stat-card-num c-blue" id="dash-total">0</div><div class="stat-card-sub">รายการ</div></div>
+          <div class="stat-card"><div class="stat-card-label">กำลังซ่อม</div><div class="stat-card-num c-orange" id="dash-progress">0</div><div class="stat-card-sub">คัน</div></div>
+          <div class="stat-card"><div class="stat-card-label">รอรับรถ</div><div class="stat-card-num c-green" id="dash-done">0</div><div class="stat-card-sub">คัน</div></div>
+          <div class="stat-card"><div class="stat-card-label">รายได้</div><div class="stat-card-num c-red" id="dash-income">฿0</div><div class="stat-card-sub">บาท</div></div>
         </div>
-
-        <!-- Recent jobs -->
         <div class="table-wrap">
-          <div class="table-toolbar">
-            <h3>งานล่าสุด</h3>
-            <button class="btn-sm ghost" onclick="showSubpage('jobs')">ดูทั้งหมด →</button>
+          <div class="table-toolbar"><h3>งานล่าสุด</h3><button class="btn-sm ghost" onclick="showSubpage('jobs')">ดูทั้งหมด →</button></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>เลขงาน</th><th>ทะเบียน</th><th>ลูกค้า</th><th>งาน</th><th>สถานะ</th><th>ราคา</th></tr></thead>
+              <tbody id="dash-table-body"><tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🔧</div><p>ยังไม่มีงานในระบบ</p></div></td></tr></tbody>
+            </table>
           </div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>เลขงาน</th>
-                <th>ทะเบียนรถ</th>
-                <th>ชื่อลูกค้า</th>
-                <th>ประเภทงาน</th>
-                <th>สถานะ</th>
-                <th>ราคา</th>
-              </tr>
-            </thead>
-            <tbody id="dash-table-body">
-              <tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🔧</div><p>ยังไม่มีงานในระบบ</p></div></td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
 
-      <!-- JOBS LIST -->
+      <!-- JOBS -->
       <div id="sub-jobs" class="subpage">
         <div class="page-header">
-          <div>
-            <h2>รายการงานซ่อม</h2>
-            <p style="font-family:var(--font-mono);font-size:12px;color:var(--gray);">จัดการและติดตามงานทั้งหมด</p>
-          </div>
+          <div><h2>รายการงานซ่อม</h2><p style="font-family:var(--font-mono);font-size:11px;color:var(--gray);">จัดการและติดตามงานทั้งหมด</p></div>
           <button class="btn-sm primary" onclick="showSubpage('new-job')">+ เปิดงานใหม่</button>
         </div>
-
         <div class="table-wrap">
           <div class="table-toolbar">
-            <h3>งานซ่อมทั้งหมด</h3>
-            <input class="inp-sm" type="text" id="search-input" placeholder="🔍 ค้นหาทะเบียน / ชื่อ..." oninput="renderJobsTable()">
-            <select class="inp-sm" id="filter-status" onchange="renderJobsTable()">
+            <h3>งานทั้งหมด</h3>
+            <input class="inp-sm" type="text" id="search-input" placeholder="🔍 ค้นหา..." oninput="renderJobsTable()">
+            <select class="inp-sm" id="filter-status" onchange="renderJobsTable()" style="flex:none;min-width:110px;">
               <option value="">ทุกสถานะ</option>
               <option value="รอซ่อม">รอซ่อม</option>
               <option value="กำลังซ่อม">กำลังซ่อม</option>
@@ -1146,86 +639,48 @@ table.data-table tr:hover td { background: rgba(255,255,255,0.02); }
               <option value="ยกเลิก">ยกเลิก</option>
             </select>
           </div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>เลขงาน</th>
-                <th>ทะเบียนรถ</th>
-                <th>ยี่ห้อ/รุ่น</th>
-                <th>ชื่อลูกค้า</th>
-                <th>งานที่ซ่อม</th>
-                <th>สถานะ</th>
-                <th>ราคา</th>
-                <th>จัดการ</th>
-              </tr>
-            </thead>
-            <tbody id="jobs-table-body">
-              <tr><td colspan="8"><div class="empty-state"><div class="empty-icon">🔧</div><p>ยังไม่มีงานในระบบ</p></div></td></tr>
-            </tbody>
-          </table>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>เลขงาน</th><th>ทะเบียน</th><th>ยี่ห้อ/รุ่น</th><th>ลูกค้า</th><th>งาน</th><th>สถานะ</th><th>ราคา</th><th>จัดการ</th></tr></thead>
+              <tbody id="jobs-table-body"><tr><td colspan="8"><div class="empty-state"><div class="empty-icon">🔧</div><p>ยังไม่มีงานในระบบ</p></div></td></tr></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
       <!-- NEW JOB -->
       <div id="sub-new-job" class="subpage">
         <div class="page-header">
-          <div>
-            <h2>เปิดงานใหม่</h2>
-            <p style="font-family:var(--font-mono);font-size:12px;color:var(--gray);">กรอกข้อมูลรถและงานที่ต้องการซ่อม</p>
-          </div>
+          <div><h2>เปิดงานใหม่</h2><p style="font-family:var(--font-mono);font-size:11px;color:var(--gray);">กรอกข้อมูลรถและงานที่ต้องซ่อม</p></div>
         </div>
-
         <div style="max-width:600px;">
-          <div class="table-wrap" style="padding:28px;">
+          <div class="table-wrap" style="padding:20px;">
             <div class="form-row">
-              <div class="form-group">
-                <label>ทะเบียนรถ *</label>
-                <input type="text" id="f-plate" placeholder="กข 1234 เชียงใหม่">
-              </div>
-              <div class="form-group">
-                <label>ยี่ห้อ / รุ่น *</label>
-                <input type="text" id="f-model" placeholder="Toyota Vios 2020">
-              </div>
+              <div class="form-group"><label>ทะเบียนรถ *</label><input type="text" id="f-plate" placeholder="กข 1234 เชียงใหม่"></div>
+              <div class="form-group"><label>ยี่ห้อ / รุ่น *</label><input type="text" id="f-model" placeholder="Toyota Vios 2020"></div>
             </div>
             <div class="form-row">
-              <div class="form-group">
-                <label>ชื่อเจ้าของ *</label>
-                <input type="text" id="f-owner" placeholder="ชื่อ-นามสกุล">
-              </div>
-              <div class="form-group">
-                <label>เบอร์โทร</label>
-                <input type="text" id="f-phone" placeholder="08X-XXX-XXXX">
-              </div>
+              <div class="form-group"><label>ชื่อเจ้าของ *</label><input type="text" id="f-owner" placeholder="ชื่อ-นามสกุล"></div>
+              <div class="form-group"><label>เบอร์โทร</label><input type="tel" id="f-phone" placeholder="08X-XXX-XXXX"></div>
             </div>
             <div class="form-row">
-              <div class="form-group">
-                <label>ประเภทงาน *</label>
+              <div class="form-group"><label>ประเภทงาน *</label>
                 <select id="f-type">
                   <option value="">เลือกประเภทงาน</option>
-                  <option>ซ่อมเครื่องยนต์</option>
-                  <option>ช่วงล่าง & ช่วงล้อ</option>
-                  <option>ระบบเบรค</option>
-                  <option>ระบบแอร์</option>
-                  <option>ระบบไฟฟ้า</option>
-                  <option>เปลี่ยนถ่ายน้ำมัน</option>
-                  <option>ตรวจเช็คสภาพ</option>
-                  <option>อื่นๆ</option>
+                  <option>ซ่อมเครื่องยนต์</option><option>ช่วงล่าง & ช่วงล้อ</option>
+                  <option>ระบบเบรค</option><option>ระบบแอร์</option>
+                  <option>ระบบไฟฟ้า</option><option>เปลี่ยนถ่ายน้ำมัน</option>
+                  <option>ตรวจเช็คสภาพ</option><option>อื่นๆ</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label>ราคาประเมิน (บาท)</label>
-                <input type="number" id="f-price" placeholder="0">
-              </div>
+              <div class="form-group"><label>ราคาประเมิน (บาท)</label><input type="number" id="f-price" placeholder="0" inputmode="numeric"></div>
             </div>
             <div class="form-row full">
-              <div class="form-group">
-                <label>รายละเอียดอาการ / งานที่ต้องทำ</label>
-                <textarea id="f-note" rows="4" placeholder="เช่น เบรคมีเสียงดัง น้ำมันรั่ว..."></textarea>
-              </div>
+              <div class="form-group"><label>รายละเอียดอาการ</label><textarea id="f-note" rows="4" placeholder="เช่น เบรคมีเสียงดัง น้ำมันรั่ว..."></textarea></div>
             </div>
             <div style="display:flex;gap:10px;margin-top:8px;">
-              <button class="btn-sm primary" style="padding:12px 28px;font-size:13px;" onclick="submitJob()">✓ บันทึกงาน</button>
-              <button class="btn-sm ghost" style="padding:12px 20px;" onclick="clearForm()">ล้างข้อมูล</button>
+              <button class="btn-sm primary" style="padding:12px 24px;font-size:14px;flex:1;" onclick="submitJob()">✓ บันทึกงาน</button>
+              <button class="btn-sm ghost" style="padding:12px 16px;" onclick="clearForm()">ล้าง</button>
             </div>
           </div>
         </div>
@@ -1234,324 +689,209 @@ table.data-table tr:hover td { background: rgba(255,255,255,0.02); }
       <!-- TRACK -->
       <div id="sub-track" class="subpage">
         <div class="page-header">
-          <div>
-            <h2>ติดตามสถานะ</h2>
-            <p style="font-family:var(--font-mono);font-size:12px;color:var(--gray);">ค้นหาด้วยทะเบียนรถหรือเลขงาน</p>
-          </div>
+          <div><h2>ติดตามสถานะ</h2><p style="font-family:var(--font-mono);font-size:11px;color:var(--gray);">ค้นหาด้วยทะเบียนหรือเลขงาน</p></div>
         </div>
-
-        <div style="max-width:480px;margin-bottom:28px;">
+        <div style="max-width:480px;margin-bottom:24px;">
           <div style="display:flex;gap:10px;">
-            <input class="inp-sm" type="text" id="track-input" placeholder="ทะเบียนรถ หรือ เลขงาน..." style="flex:1;padding:12px 16px;font-size:14px;">
-            <button class="btn-sm primary" style="padding:12px 20px;" onclick="doTrack()">ค้นหา</button>
+            <input class="inp-sm" type="text" id="track-input" placeholder="ทะเบียนรถ หรือ เลขงาน..." style="padding:12px 16px;font-size:14px;">
+            <button class="btn-sm primary" style="padding:12px 16px;" onclick="doTrack()">ค้นหา</button>
           </div>
         </div>
-
         <div id="track-result"></div>
       </div>
 
-    </div><!-- /main-content -->
-  </div><!-- /system-layout -->
-</div><!-- /page-system -->
+    </div>
+  </div>
 
-<!-- JOB DETAIL MODAL -->
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+    <button class="mbn-btn active" id="mbn-dashboard" onclick="showSubpage('dashboard')"><span class="mbn-icon">📊</span>Dashboard</button>
+    <button class="mbn-btn" id="mbn-jobs" onclick="showSubpage('jobs')"><span class="mbn-icon">🔧</span>งาน</button>
+    <button class="mbn-btn" id="mbn-new-job" onclick="showSubpage('new-job')"><span class="mbn-icon">➕</span>เปิดงาน</button>
+    <button class="mbn-btn" id="mbn-track" onclick="showSubpage('track')"><span class="mbn-icon">🔍</span>ติดตาม</button>
+  </nav>
+</div>
+
+<!-- MODAL -->
 <div class="modal-backdrop" id="job-modal">
   <div class="modal">
-    <div class="modal-head">
-      <h3>รายละเอียดงาน</h3>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
+    <div class="modal-head"><h3>รายละเอียดงาน</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
     <div class="modal-body" id="modal-body-content"></div>
     <div class="modal-footer" id="modal-footer-btns"></div>
   </div>
 </div>
 
-<!-- NOTIFICATION -->
-<div class="notif" id="notif">
-  <strong id="notif-title"></strong>
-  <span id="notif-msg"></span>
-</div>
+<div class="notif" id="notif"><strong id="notif-title"></strong><span id="notif-msg"></span></div>
 
 <script>
-// ─── DATA ───────────────────────────────────────────────────────
+// DATA
 let jobs = JSON.parse(localStorage.getItem('garage_jobs') || '[]');
 let jobCounter = parseInt(localStorage.getItem('garage_counter') || '1');
-
 function saveData() {
   localStorage.setItem('garage_jobs', JSON.stringify(jobs));
   localStorage.setItem('garage_counter', jobCounter);
 }
 
-// ─── PAGES ──────────────────────────────────────────────────────
+// NAV DRAWER
+function toggleDrawer() {
+  document.getElementById('nav-drawer').classList.toggle('open');
+}
+function closeDrawer() {
+  document.getElementById('nav-drawer').classList.remove('open');
+}
+document.addEventListener('click', e => {
+  const drawer = document.getElementById('nav-drawer');
+  if (drawer.classList.contains('open') && !e.target.closest('nav') && !e.target.closest('#nav-drawer')) closeDrawer();
+});
+
+// PAGES
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
   window.scrollTo(0, 0);
+  closeDrawer();
   if (name === 'system') updateDashboard();
 }
 
 function showSubpage(name) {
   document.querySelectorAll('.subpage').forEach(s => s.classList.remove('active'));
   document.getElementById('sub-' + name).classList.add('active');
+  // desktop sidebar
   document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
   const nb = document.getElementById('nav-' + name);
   if (nb) nb.classList.add('active');
+  // mobile bottom nav
+  document.querySelectorAll('.mbn-btn').forEach(b => b.classList.remove('active'));
+  const mb = document.getElementById('mbn-' + name);
+  if (mb) mb.classList.add('active');
   if (name === 'dashboard') updateDashboard();
   if (name === 'jobs') renderJobsTable();
 }
 
-// ─── DASHBOARD ──────────────────────────────────────────────────
+// DASHBOARD
 function updateDashboard() {
   const now = new Date();
-  document.getElementById('dash-date').textContent =
-    now.toLocaleDateString('th-TH', {weekday:'long', year:'numeric', month:'long', day:'numeric'}) +
-    ' · ' + now.toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'});
-
-  const todayStr = now.toDateString();
-  const todayJobs = jobs.filter(j => new Date(j.createdAt).toDateString() === todayStr);
-
+  const el = document.getElementById('dash-date');
+  if (el) el.textContent = now.toLocaleDateString('th-TH', {weekday:'short', year:'numeric', month:'short', day:'numeric'}) + ' · ' + now.toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'});
   document.getElementById('dash-total').textContent    = jobs.length;
   document.getElementById('dash-progress').textContent = jobs.filter(j => j.status === 'กำลังซ่อม').length;
   document.getElementById('dash-done').textContent     = jobs.filter(j => j.status === 'เสร็จแล้ว').length;
-
   const income = jobs.filter(j => j.status === 'เสร็จแล้ว').reduce((s, j) => s + (j.price || 0), 0);
   document.getElementById('dash-income').textContent   = '฿' + income.toLocaleString();
-
-  // Recent 5 jobs
   const recent = [...jobs].reverse().slice(0, 5);
   const tbody = document.getElementById('dash-table-body');
-  if (recent.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🔧</div><p>ยังไม่มีงานในระบบ</p></div></td></tr>';
-  } else {
-    tbody.innerHTML = recent.map(j => `
-      <tr>
-        <td><span class="job-id">#${j.id}</span></td>
-        <td><span class="car-plate">${j.plate}</span></td>
-        <td>${j.owner}</td>
-        <td style="font-size:12px;">${j.type}</td>
-        <td>${statusBadge(j.status)}</td>
-        <td style="font-family:var(--font-mono);font-size:12px;color:var(--orange);">${j.price ? '฿' + j.price.toLocaleString() : '—'}</td>
-      </tr>`).join('');
-  }
+  tbody.innerHTML = recent.length === 0
+    ? '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">🔧</div><p>ยังไม่มีงานในระบบ</p></div></td></tr>'
+    : recent.map(j => `<tr><td><span class="job-id">#${j.id}</span></td><td><span class="car-plate">${j.plate}</span></td><td>${j.owner}</td><td style="font-size:12px;">${j.type}</td><td>${statusBadge(j.status)}</td><td style="font-family:var(--font-mono);font-size:12px;color:var(--orange);">${j.price ? '฿'+j.price.toLocaleString() : '—'}</td></tr>`).join('');
 }
 
-// ─── JOBS TABLE ─────────────────────────────────────────────────
 function statusBadge(s) {
-  const map = {
-    'รอซ่อม':    'badge-wait',
-    'กำลังซ่อม': 'badge-progress',
-    'เสร็จแล้ว': 'badge-done',
-    'ยกเลิก':    'badge-cancel',
-  };
-  return `<span class="badge ${map[s] || ''}">${s}</span>`;
+  const map = {'รอซ่อม':'badge-wait','กำลังซ่อม':'badge-progress','เสร็จแล้ว':'badge-done','ยกเลิก':'badge-cancel'};
+  return `<span class="badge ${map[s]||''}">${s}</span>`;
 }
 
 function renderJobsTable() {
-  const q      = (document.getElementById('search-input')?.value || '').toLowerCase();
-  const status = document.getElementById('filter-status')?.value || '';
-  const tbody  = document.getElementById('jobs-table-body');
-
+  const q = (document.getElementById('search-input')?.value||'').toLowerCase();
+  const status = document.getElementById('filter-status')?.value||'';
+  const tbody = document.getElementById('jobs-table-body');
   let filtered = jobs.filter(j => {
-    const matchQ = !q || j.plate.toLowerCase().includes(q) || j.owner.toLowerCase().includes(q) || j.id.toLowerCase().includes(q);
-    const matchS = !status || j.status === status;
-    return matchQ && matchS;
+    const mq = !q || j.plate.toLowerCase().includes(q) || j.owner.toLowerCase().includes(q) || j.id.toLowerCase().includes(q);
+    return mq && (!status || j.status === status);
   });
-
-  if (filtered.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">🔧</div><p>ไม่พบรายการ</p></div></td></tr>';
-    return;
-  }
-
-  tbody.innerHTML = [...filtered].reverse().map(j => `
-    <tr>
-      <td><span class="job-id">#${j.id}</span></td>
-      <td><span class="car-plate">${j.plate}</span></td>
-      <td style="font-size:12px;">${j.model}</td>
-      <td>${j.owner}</td>
-      <td style="font-size:12px;">${j.type}</td>
-      <td>${statusBadge(j.status)}</td>
-      <td style="font-family:var(--font-mono);font-size:12px;">${j.price ? '฿' + j.price.toLocaleString() : '—'}</td>
-      <td>
-        <button class="action-btn" onclick="openDetail('${j.id}')">รายละเอียด</button>
-        <button class="action-btn" onclick="changeStatus('${j.id}')">อัปเดต</button>
-      </td>
-    </tr>`).join('');
+  tbody.innerHTML = filtered.length === 0
+    ? '<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">🔧</div><p>ไม่พบรายการ</p></div></td></tr>'
+    : [...filtered].reverse().map(j => `<tr><td><span class="job-id">#${j.id}</span></td><td><span class="car-plate">${j.plate}</span></td><td style="font-size:12px;">${j.model}</td><td>${j.owner}</td><td style="font-size:12px;">${j.type}</td><td>${statusBadge(j.status)}</td><td style="font-family:var(--font-mono);font-size:12px;">${j.price?'฿'+j.price.toLocaleString():'—'}</td><td><button class="action-btn" onclick="openDetail('${j.id}')">ดู</button><button class="action-btn" onclick="changeStatus('${j.id}')">อัปเดต</button></td></tr>`).join('');
 }
 
-// ─── NEW JOB ────────────────────────────────────────────────────
+// NEW JOB
 function submitJob() {
   const plate = document.getElementById('f-plate').value.trim();
   const model = document.getElementById('f-model').value.trim();
   const owner = document.getElementById('f-owner').value.trim();
   const phone = document.getElementById('f-phone').value.trim();
   const type  = document.getElementById('f-type').value;
-  const price = parseFloat(document.getElementById('f-price').value) || 0;
+  const price = parseFloat(document.getElementById('f-price').value)||0;
   const note  = document.getElementById('f-note').value.trim();
-
-  if (!plate || !model || !owner || !type) {
-    showNotif('แจ้งเตือน', 'กรุณากรอกข้อมูลที่จำเป็นให้ครบ'); return;
-  }
-
-  const id = 'JOB' + String(jobCounter).padStart(4, '0');
-  jobCounter++;
-
-  const job = {
-    id, plate, model, owner, phone, type, price, note,
-    status: 'รอซ่อม',
-    createdAt: new Date().toISOString(),
-    timeline: [{ label: 'รับรถเข้าอู่', time: new Date().toLocaleString('th-TH'), done: true }]
-  };
-
-  jobs.push(job);
-  saveData();
-  clearForm();
-  showNotif('บันทึกสำเร็จ', `เปิดงาน #${id} เรียบร้อย`);
-  showSubpage('jobs');
+  if (!plate||!model||!owner||!type) { showNotif('แจ้งเตือน','กรอกข้อมูลที่จำเป็นให้ครบ'); return; }
+  const id = 'JOB'+String(jobCounter).padStart(4,'0'); jobCounter++;
+  jobs.push({id,plate,model,owner,phone,type,price,note,status:'รอซ่อม',createdAt:new Date().toISOString(),timeline:[{label:'รับรถเข้าอู่',time:new Date().toLocaleString('th-TH'),done:true}]});
+  saveData(); clearForm(); showNotif('บันทึกสำเร็จ',`เปิดงาน #${id} เรียบร้อย`); showSubpage('jobs');
 }
-
 function clearForm() {
-  ['f-plate','f-model','f-owner','f-phone','f-price','f-note'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('f-type').value = '';
+  ['f-plate','f-model','f-owner','f-phone','f-price','f-note'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-type').value='';
 }
 
-// ─── DETAIL MODAL ────────────────────────────────────────────────
+// DETAIL
 function openDetail(id) {
-  const j = jobs.find(x => x.id === id);
-  if (!j) return;
-
-  const tlHtml = j.timeline.map(t => `
-    <div class="tl-item">
-      <div class="tl-dot ${t.done ? 'done' : 'active'}"></div>
-      <div class="tl-text">
-        <strong>${t.label}</strong>
-        <span>${t.time}</span>
-      </div>
-    </div>`).join('');
-
+  const j = jobs.find(x=>x.id===id); if(!j) return;
+  const tlHtml = j.timeline.map(t=>`<div class="tl-item"><div class="tl-dot ${t.done?'done':'active'}"></div><div class="tl-text"><strong>${t.label}</strong><span>${t.time}</span></div></div>`).join('');
   document.getElementById('modal-body-content').innerHTML = `
     <div class="detail-grid">
       <div class="detail-item"><label>เลขงาน</label><span class="job-id" style="font-size:16px;">#${j.id}</span></div>
-      <div class="detail-item"><label>สถานะ</label><span>${statusBadge(j.status)}</span></div>
-      <div class="detail-item"><label>ทะเบียนรถ</label><span class="car-plate" style="font-size:14px;">${j.plate}</span></div>
-      <div class="detail-item"><label>ยี่ห้อ / รุ่น</label><span>${j.model}</span></div>
+      <div class="detail-item"><label>สถานะ</label>${statusBadge(j.status)}</div>
+      <div class="detail-item"><label>ทะเบียน</label><span class="car-plate">${j.plate}</span></div>
+      <div class="detail-item"><label>ยี่ห้อ/รุ่น</label><span>${j.model}</span></div>
       <div class="detail-item"><label>เจ้าของ</label><span>${j.owner}</span></div>
-      <div class="detail-item"><label>เบอร์โทร</label><span>${j.phone || '—'}</span></div>
+      <div class="detail-item"><label>โทร</label><span>${j.phone||'—'}</span></div>
       <div class="detail-item"><label>ประเภทงาน</label><span>${j.type}</span></div>
-      <div class="detail-item"><label>ราคา</label><span style="color:var(--orange);font-family:var(--font-mono);">${j.price ? '฿' + j.price.toLocaleString() : '—'}</span></div>
+      <div class="detail-item"><label>ราคา</label><span style="color:var(--orange);font-family:var(--font-mono);">${j.price?'฿'+j.price.toLocaleString():'—'}</span></div>
     </div>
-    ${j.note ? `<div style="background:var(--steel-3);border:1px solid var(--border);padding:12px 16px;margin-bottom:20px;"><div style="font-size:10px;color:var(--gray);letter-spacing:0.2em;font-family:var(--font-mono);margin-bottom:6px;">หมายเหตุ</div><div style="font-size:13px;">${j.note}</div></div>` : ''}
+    ${j.note?`<div style="background:var(--steel-3);border:1px solid var(--border);padding:12px;margin-bottom:16px;font-size:13px;">${j.note}</div>`:''}
     <div style="font-size:10px;color:var(--gray);letter-spacing:0.2em;font-family:var(--font-mono);margin-bottom:8px;">ความคืบหน้า</div>
-    <div class="timeline">${tlHtml}</div>
-  `;
-
-  document.getElementById('modal-footer-btns').innerHTML = `
-    <button class="btn-sm ghost" onclick="closeModal()">ปิด</button>
-    <button class="btn-sm primary" onclick="closeModal();changeStatus('${j.id}')">อัปเดตสถานะ</button>
-  `;
-
+    <div class="timeline">${tlHtml}</div>`;
+  document.getElementById('modal-footer-btns').innerHTML = `<button class="btn-sm ghost" onclick="closeModal()">ปิด</button><button class="btn-sm primary" onclick="closeModal();changeStatus('${j.id}')">อัปเดตสถานะ</button>`;
   document.getElementById('job-modal').classList.add('open');
 }
+function closeModal() { document.getElementById('job-modal').classList.remove('open'); }
 
-function closeModal() {
-  document.getElementById('job-modal').classList.remove('open');
-}
-
-// ─── CHANGE STATUS ───────────────────────────────────────────────
+// STATUS
 function changeStatus(id) {
-  const j = jobs.find(x => x.id === id);
-  if (!j) return;
-
-  const statusFlow = ['รอซ่อม', 'กำลังซ่อม', 'เสร็จแล้ว'];
-  const timelineLabels = { 'กำลังซ่อม': 'เริ่มซ่อม', 'เสร็จแล้ว': 'ซ่อมเสร็จ / รอรับรถ' };
-
-  const nextIdx = statusFlow.indexOf(j.status) + 1;
-  if (nextIdx >= statusFlow.length) { showNotif('แจ้งเตือน', 'งานนี้เสร็จสิ้นแล้ว'); return; }
-
-  j.status = statusFlow[nextIdx];
-  if (timelineLabels[j.status]) {
-    j.timeline.push({ label: timelineLabels[j.status], time: new Date().toLocaleString('th-TH'), done: j.status === 'เสร็จแล้ว' });
-  }
-  saveData();
-  renderJobsTable();
-  updateDashboard();
-  showNotif('อัปเดตแล้ว', `งาน #${id} → ${j.status}`);
+  const j = jobs.find(x=>x.id===id); if(!j) return;
+  const flow = ['รอซ่อม','กำลังซ่อม','เสร็จแล้ว'];
+  const labels = {'กำลังซ่อม':'เริ่มซ่อม','เสร็จแล้ว':'ซ่อมเสร็จ / รอรับรถ'};
+  const idx = flow.indexOf(j.status)+1;
+  if (idx>=flow.length) { showNotif('แจ้งเตือน','งานนี้เสร็จสิ้นแล้ว'); return; }
+  j.status = flow[idx];
+  if (labels[j.status]) j.timeline.push({label:labels[j.status],time:new Date().toLocaleString('th-TH'),done:j.status==='เสร็จแล้ว'});
+  saveData(); renderJobsTable(); updateDashboard(); showNotif('อัปเดตแล้ว',`งาน #${id} → ${j.status}`);
 }
 
-// ─── TRACK ───────────────────────────────────────────────────────
+// TRACK
 function doTrack() {
   const q = document.getElementById('track-input').value.trim().toLowerCase();
   const el = document.getElementById('track-result');
-
-  if (!q) { el.innerHTML = ''; return; }
-
-  const found = jobs.filter(j =>
-    j.plate.toLowerCase().includes(q) || j.id.toLowerCase().includes(q)
-  );
-
-  if (found.length === 0) {
-    el.innerHTML = '<div class="empty-state"><div class="empty-icon">🔍</div><p>ไม่พบข้อมูลในระบบ</p></div>';
-    return;
-  }
-
-  el.innerHTML = found.map(j => {
-    const tlHtml = j.timeline.map(t => `
-      <div class="tl-item">
-        <div class="tl-dot ${t.done ? 'done' : 'active'}"></div>
-        <div class="tl-text">
-          <strong>${t.label}</strong>
-          <span>${t.time}</span>
-        </div>
-      </div>`).join('');
-
-    return `
-    <div class="table-wrap" style="margin-bottom:16px;padding:24px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-        <div>
-          <div style="display:flex;align-items:center;gap:12px;">
-            <span class="job-id" style="font-size:18px;">#${j.id}</span>
-            <span class="car-plate" style="font-size:14px;">${j.plate}</span>
-            ${statusBadge(j.status)}
-          </div>
-          <div style="font-size:13px;color:var(--gray);margin-top:6px;">${j.model} · ${j.owner}</div>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-size:11px;color:var(--gray);font-family:var(--font-mono);">ราคาประเมิน</div>
-          <div style="font-family:var(--font-mono);font-size:18px;color:var(--orange);">${j.price ? '฿' + j.price.toLocaleString() : '—'}</div>
-        </div>
+  if (!q) { el.innerHTML=''; return; }
+  const found = jobs.filter(j=>j.plate.toLowerCase().includes(q)||j.id.toLowerCase().includes(q));
+  if (!found.length) { el.innerHTML='<div class="empty-state"><div class="empty-icon">🔍</div><p>ไม่พบข้อมูลในระบบ</p></div>'; return; }
+  el.innerHTML = found.map(j=>{
+    const tl = j.timeline.map(t=>`<div class="tl-item"><div class="tl-dot ${t.done?'done':'active'}"></div><div class="tl-text"><strong>${t.label}</strong><span>${t.time}</span></div></div>`).join('');
+    return `<div class="table-wrap" style="margin-bottom:14px;padding:20px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap;">
+        <div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="job-id" style="font-size:16px;">#${j.id}</span><span class="car-plate">${j.plate}</span>${statusBadge(j.status)}</div><div style="font-size:13px;color:var(--gray);margin-top:6px;">${j.model} · ${j.owner}</div></div>
+        <div style="text-align:right;"><div style="font-size:10px;color:var(--gray);font-family:var(--font-mono);">ราคาประเมิน</div><div style="font-family:var(--font-mono);font-size:18px;color:var(--orange);">${j.price?'฿'+j.price.toLocaleString():'—'}</div></div>
       </div>
-      <div style="font-size:10px;color:var(--gray);letter-spacing:0.2em;font-family:var(--font-mono);margin-bottom:8px;">ความคืบหน้า</div>
-      <div class="timeline">${tlHtml}</div>
-    </div>`;
+      <div class="timeline">${tl}</div></div>`;
   }).join('');
 }
 
-// ─── NOTIFICATION ────────────────────────────────────────────────
+// NOTIF
 let notifTimer;
-function showNotif(title, msg) {
-  document.getElementById('notif-title').textContent = title;
-  document.getElementById('notif-msg').textContent   = msg;
-  const el = document.getElementById('notif');
-  el.classList.add('show');
-  clearTimeout(notifTimer);
-  notifTimer = setTimeout(() => el.classList.remove('show'), 2800);
+function showNotif(title,msg) {
+  document.getElementById('notif-title').textContent=title;
+  document.getElementById('notif-msg').textContent=msg;
+  const el=document.getElementById('notif'); el.classList.add('show');
+  clearTimeout(notifTimer); notifTimer=setTimeout(()=>el.classList.remove('show'),2800);
 }
 
-// ─── INIT ────────────────────────────────────────────────────────
-document.getElementById('dash-date') && (document.getElementById('dash-date').textContent =
-  new Date().toLocaleDateString('th-TH', {weekday:'long', year:'numeric', month:'long', day:'numeric'}));
-
-// Sample data if empty
-if (jobs.length === 0) {
-  jobs = [
-    { id:'JOB0001', plate:'กข 1234 เชม.', model:'Toyota Vios 2020', owner:'สมชาย ใจดี', phone:'081-234-5678', type:'ระบบเบรค', price:1800, note:'เบรคมีเสียงดัง ผ้าเบรคหน้าหมด', status:'เสร็จแล้ว', createdAt: new Date().toISOString(),
-      timeline:[{label:'รับรถเข้าอู่',time:'09:00',done:true},{label:'เริ่มซ่อม',time:'10:00',done:true},{label:'ซ่อมเสร็จ / รอรับรถ',time:'13:30',done:true}]},
-    { id:'JOB0002', plate:'ชม 5678 เชม.', model:'Honda Jazz 2019', owner:'วิไล รักดี', phone:'089-876-5432', type:'ซ่อมเครื่องยนต์', price:3500, note:'เครื่องสั่น น้ำมันรั่ว', status:'กำลังซ่อม', createdAt: new Date().toISOString(),
-      timeline:[{label:'รับรถเข้าอู่',time:'08:30',done:true},{label:'เริ่มซ่อม',time:'09:15',done:false}]},
-    { id:'JOB0003', plate:'พช 9012 เชม.', model:'Isuzu D-Max 2021', owner:'ประเสริฐ มีสุข', phone:'086-555-1234', type:'เปลี่ยนถ่ายน้ำมัน', price:600, note:'', status:'รอซ่อม', createdAt: new Date().toISOString(),
-      timeline:[{label:'รับรถเข้าอู่',time:'11:00',done:true}]},
-  ];
-  jobCounter = 4;
-  saveData();
+// INIT
+updateDashboard();
+if (jobs.length===0) {
+  jobs=[
+    {id:'JOB0001',plate:'กข 1234 เชม.',model:'Toyota Vios 2020',owner:'สมชาย ใจดี',phone:'081-234-5678',type:'ระบบเบรค',price:1800,note:'เบรคมีเสียงดัง ผ้าเบรคหน้าหมด',status:'เสร็จแล้ว',createdAt:new Date().toISOString(),timeline:[{label:'รับรถเข้าอู่',time:'09:00',done:true},{label:'เริ่มซ่อม',time:'10:00',done:true},{label:'ซ่อมเสร็จ / รอรับรถ',time:'13:30',done:true}]},
+    {id:'JOB0002',plate:'ชม 5678 เชม.',model:'Honda Jazz 2019',owner:'วิไล รักดี',phone:'089-876-5432',type:'ซ่อมเครื่องยนต์',price:3500,note:'เครื่องสั่น น้ำมันรั่ว',status:'กำลังซ่อม',createdAt:new Date().toISOString(),timeline:[{label:'รับรถเข้าอู่',time:'08:30',done:true},{label:'เริ่มซ่อม',time:'09:15',done:false}]},
+    {id:'JOB0003',plate:'พช 9012 เชม.',model:'Isuzu D-Max 2021',owner:'ประเสริฐ มีสุข',phone:'086-555-1234',type:'เปลี่ยนถ่ายน้ำมัน',price:600,note:'',status:'รอซ่อม',createdAt:new Date().toISOString(),timeline:[{label:'รับรถเข้าอู่',time:'11:00',done:true}]},
+  ]; jobCounter=4; saveData();
 }
 </script>
 </body>
